@@ -77,3 +77,20 @@ Canonical terminal action: `none; no safe actionable work remains`
 - **Last proof:** merge:bf135467bc2d3a93fc66caa5e67aea4e97e7a566 workflow:33093146754 proved the single-entrypoint repair through exact-candidate full harness, application HTTP E2E, guarded merge, containment, and promotion receipt; workflow:33092935741 proved the same field-proof entrypoint on a Windows provider runner with workbench validation, 11 SQL regression cases, registered adapter resolution, and `SELECT 1`, emitting only `PROVIDER_FIELD_PROOF=PASS`; operator-proof:interactive-paste-failed-before-field-execution
 - **Next action:** execute `scripts/Invoke-StudySyndicateSqlFieldProof.ps1` as one PowerShell file invocation from the canonical Windows environment and record its `FIELD_PROOF=PASS`, proof mode, and exact target SHA before creating the next feature task
 - **Updated:** 2026-08-27T12:27:00-04:00
+
+## SSQ-005 — Install upstream MoonWake adapters, corrected daily rewards, all-day power-ups, and follow-through governance
+
+- **Status:** REVIEW
+- **Priority:** P1
+- **Work class:** BOUNDED
+- **Owner:** freebuff-owner-directed-20261220
+- **Branch / PR:** `feat/owner-rewards-adapter-governance-20261220` / draft pull request to `main`
+- **Scope:** add thin upstream MoonWake skill adapters plus the `/twelfth-gear` and `/12th-gear` shortcuts pinned to MoonWake; add the local-day daily gift reward contract, deterministic engine, doctrine, validator, and tests; add full-day deterministic power-up windows (morning, afternoon, evening, night) with no random odds, no stacking, and no expiry; strengthen `AGENTS.md` and `scripts/validate-governance.sh` so agents follow through with commit, push, pull request, and merge through the promotion contract
+- **Forbidden:** mutating the MoonWake repository or user home skill folders; mutating the canonical Windows checkout at SSQ-004; treating reward or power-up state as mastery evidence; rolling 24-hour gift cooldowns, expiry at the sender reset, excluded time windows, unfavorable random boost odds, expiring unused boosts, stacking boosts, or coercive streak pressure; bypassing promotion gates or force-pushing
+- **Dependencies:** none
+- **References:** `docs/REWARD_SYSTEM.md`, `content/rewards/daily-gift-reward.v1.json`, `scripts/reward-system.py`, `scripts/validate-reward-system.py`, `tests/test_reward_system.py`, `harness/upstream/moonwake-skills.v1.json`, `scripts/upstream-skill.py`, `scripts/validate-upstream-skills.py`, `tests/test_upstream_skills.py`, `README.md`
+- **Acceptance gate:** reward-system validator and tests pass with local-day sender reset, full next-local-day recipient claim windows, all-day power-up coverage, deterministic boosts, and no expiry or random odds; upstream skills validator and tests pass with pinned MoonWake commit, verified blob SHA, and thin adapters for `/twelfth-gear` and `/12th-gear`; `bash scripts/validate-governance.sh` passes with the follow-through clauses; quick harness stays green except the environment-bound canonical checkout check; pull request merges through the exact-candidate promotion workflow
+- **Gate:** none
+- **Last proof:** artifact:content/rewards/daily-gift-reward.v1.json; artifact:harness/upstream/moonwake-skills.v1.json; artifact:docs/REWARD_SYSTEM.md; working-tree validation pending promotion workflow
+- **Next action:** push the feature branch, open the draft pull request, mark it ready for review, and confirm the exact-candidate promotion receipt and merge SHA
+- **Updated:** 2026-12-20T11:55:00-05:00

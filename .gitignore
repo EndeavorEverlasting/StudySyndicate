@@ -99,3 +99,7 @@ hs_err_pid*.log
 !fixtures/**/*.fixture.save
 !tests/fixtures/**/*.fixture.save
 !docs/fixtures/**/*.fixture.save
+
+# Python bytecode caches
+__pycache__/
+*.py[cod]

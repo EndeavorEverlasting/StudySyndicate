@@ -1,0 +1,115 @@
+{
+  "schema": "study-syndicate/reward-system/v1",
+  "version": 1,
+  "purpose": "Define a fair, local-first daily gift reward (for example, a GIF) whose sender allowance resets on the local calendar day and whose recipient claim window never depends on the sender's next send time.",
+  "scope": "Motivational reward state only; never mastery evidence.",
+  "principles": [
+    "Entitlements reset on the actor's local civil-day boundary, never on a rolling 24-hour cooldown from the previous send.",
+    "A recipient claim window belongs to the recipient's local calendar and never depends on the sender's next send reset.",
+    "Every sent gift remains claimable for the rest of the send day and the entire next recipient local day, which is always more than the minimum claim hours.",
+    "Late sends do not shorten the recipient's window: a gift sent at 23:59 is still claimable through the end of the next local day.",
+    "One sender may send one gift per sender local day. Duplicate sends in the same sender local day are rejected, not silently charged.",
+    "Reward state is participation and motivation only. It never counts as mastery, skill proof, or a substitute for learning evidence.",
+    "Power-up windows cover the full local day: every window pays, with no skipped period and no favored morning or evening slot.",
+    "Power-up multipliers are deterministic and earned by the learner's own activity, never by random odds or a low-probability roll.",
+    "An unlocked boost applies to the next qualifying lesson in any later window. Unused boosts never expire, never stack, and never punish a missed window or threaten a streak.",
+    "No deceptive scarcity, paid streak protection, hidden expiry, loss framing, or pressure to protect a reward."
+  ],
+  "dayBoundary": {
+    "unit": "local-civil-day",
+    "senderAllowanceResetsAt": "start-of-next-sender-local-day",
+    "recipientClaimWindowEndsAt": "start-of-day-after-next-recipient-local-day",
+    "minimumClaimHours": 24
+  },
+  "entitlement": {
+    "sendsPerSenderPerLocalDay": 1,
+    "maxRecipientsPerGift": 10,
+    "payloadKinds": ["gif", "image", "message"]
+  },
+  "claimWindow": {
+    "policy": "through-end-of-next-recipient-local-day",
+    "endBoundary": "exclusive-start-of-following-local-day",
+    "minimumHours": 24,
+    "dependsOnSenderNextSend": false
+  },
+  "rewardBoundary": {
+    "countsTowardMastery": false,
+    "mayReplaceLearningEvidence": false,
+    "forbiddenDarkPatterns": [
+      "rolling-24h-cooldown",
+      "expiry-at-sender-reset",
+      "paid-streak-protection",
+      "hidden-expiry",
+      "loss-framing",
+      "manufactured-scarcity",
+      "excluded-time-windows",
+      "unfavorable-random-boost-odds",
+      "random-boost-gamble",
+      "expiring-unused-boost",
+      "missed-window-penalty",
+      "streak-loss-pressure"
+    ]
+  },
+  "powerUps": {
+    "enabled": true,
+    "mechanic": "time-window-boost",
+    "allDayCoverage": true,
+    "everyWindowRewarded": true,
+    "favoredWindowIds": [],
+    "unlockRule": "complete-qualifying-lesson-in-any-window-unlocks-boost-for-next-window",
+    "useRule": "applies-automatically-to-next-qualifying-lesson-in-any-window",
+    "unusedBoost": "never-expires-carries-until-used",
+    "stacking": false,
+    "streakPressure": false,
+    "windows": [
+      {"id": "morning", "startHour": 5, "endHour": 11},
+      {"id": "afternoon", "startHour": 11, "endHour": 17},
+      {"id": "evening", "startHour": 17, "endHour": 23},
+      {"id": "night", "startHour": 23, "endHour": 5}
+    ],
+    "bonus": {
+      "mode": "deterministic-earned-not-random",
+      "baseXp": 10,
+      "randomOddsUsed": false,
+      "tiers": [
+        {"minDistinctWindowsToday": 1, "multiplier": 1.5, "label": "1.5x"},
+        {"minDistinctWindowsToday": 2, "multiplier": 2.0, "label": "2x"},
+        {"minDistinctWindowsToday": 3, "multiplier": 3.0, "label": "3x"}
+      ]
+    }
+  },
+  "eventContract": {
+    "gift": {
+      "required": ["giftId", "senderId", "dayKey", "sentAt", "payloadKind", "recipients"],
+      "recipient": {
+        "required": ["recipientId", "utcOffsetMinutes", "claimableFrom", "claimableUntil"],
+        "optional": ["claimableForHours", "claimedAt"]
+      }
+    },
+    "claimResult": {
+      "required": ["giftId", "recipientId", "status", "claimableUntil", "message"],
+      "statuses": ["claimed", "already-claimed", "not-yet-sent", "expired", "not-a-recipient"]
+    }
+  },
+  "examplePowerUpScenario": {
+    "learnerId": "learner-power",
+    "utcOffsetMinutes": -300,
+    "baseXp": 10,
+    "lessons": [
+      {"at": "2026-12-20T08:00:00-05:00", "windowId": "morning", "expectedAppliedMultiplier": 1.0, "expectedUnlockedMultiplier": 1.5},
+      {"at": "2026-12-20T12:30:00-05:00", "windowId": "afternoon", "expectedAppliedMultiplier": 1.5, "expectedUnlockedMultiplier": 2.0},
+      {"at": "2026-12-20T19:00:00-05:00", "windowId": "evening", "expectedAppliedMultiplier": 2.0, "expectedUnlockedMultiplier": 3.0},
+      {"at": "2026-12-20T23:30:00-05:00", "windowId": "night", "expectedAppliedMultiplier": 3.0, "expectedUnlockedMultiplier": 3.0}
+    ]
+  },
+  "exampleScenario": {
+    "senderId": "learner-sender",
+    "sentAt": "2026-12-20T23:59:00-05:00",
+    "senderUtcOffsetMinutes": -300,
+    "payloadKind": "gif",
+    "recipients": [
+      {"recipientId": "companion-a", "utcOffsetMinutes": -300},
+      {"recipientId": "companion-b", "utcOffsetMinutes": 540}
+    ]
+  }
+}

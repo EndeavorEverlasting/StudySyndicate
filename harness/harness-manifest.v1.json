@@ -22,7 +22,10 @@
       "content/learning/learning-evidence.v1.json",
       "harness/workflows/LEARNING_EVENT_CASCADE.md",
       "content/learning/study-guidance.v1.json",
-      "harness/workflows/STUDY_GUIDANCE_INGEST.md"
+      "harness/workflows/STUDY_GUIDANCE_INGEST.md",
+      "content/rewards/daily-gift-reward.v1.json",
+      "docs/REWARD_SYSTEM.md",
+      "harness/upstream/moonwake-skills.v1.json"
     ],
     "artifactRegistry": ["harness/artifact-registry.v1.json"],
     "validators": [
@@ -52,7 +55,13 @@
       ".github/workflows/harness-infrastructure.yml",
       ".github/workflows/practice-workbench.yml",
       ".github/workflows/windows-sql-field-proof.yml",
-      ".github/workflows/promote-main.yml"
+      ".github/workflows/promote-main.yml",
+      "scripts/reward-system.py",
+      "scripts/validate-reward-system.py",
+      "tests/test_reward_system.py",
+      "scripts/upstream-skill.py",
+      "scripts/validate-upstream-skills.py",
+      "tests/test_upstream_skills.py"
     ],
     "hooks": [".githooks/pre-commit", ".githooks/pre-push"],
     "skills": [

@@ -22,7 +22,10 @@ Only one active writer may mutate a branch at a time. Parallel work must use sep
 Search for and reuse existing contracts, helpers, validators, scripts, naming conventions, manifests, registries, docs, and output patterns before inventing replacements. Repair canonical artifacts instead of creating duplicates.
 
 ### No completion without proof
-Do not claim completion from intent, file creation, or inspection alone. Completion requires named changes, executed validation, a commit SHA, and reported push or pull-request state at the highest proof level actually reached.
+Do not claim completion from intent, file creation, or inspection alone. Completion requires named changes, executed validation, a commit SHA, and reported push, pull-request, and merge state at the highest proof level actually reached.
+
+### Follow through to integration
+Staging files is not completion. When an operator asks for a repository change and the harness has the needed access, finish the whole handoff: validate, commit the owned scope, push a branch, open or update the pull request, and follow through to merge through the repository promotion contract (`harness/promotion-contract.v1.json`). Do not stop at `git add`, at a local commit, at a pushed branch, or at an open pull request when a safe authorized path to merge is available. Use the promotion workflow's exact-candidate rules. Do not bypass required validation, review, or merge gates, do not weaken checks, do not force-push, and do not merge an unvalidated SHA. If a failing gate, missing credential, protected branch, required review, or other blocker stops integration, report that exact blocker with the commit SHA, branch, and pull-request state that were reached. A harness that cannot push or merge must say so before the work ends, not hide behind a staged working tree.
 
 ### Learning evidence integrity
 For learning and study work, preserve learner-produced evidence before generating replacement answers. Award partial credit only for observed construction, application, debugging, explanation, or discovery, and record assistance as provenance rather than hiding it. AI/source output is scaffold or source evidence unless the learner independently reconstructs and transfers the idea. Cascade/derived credit may acknowledge exercised prerequisite or adjacent concepts, but it must never be silently converted into direct mastery evidence or public skill proof.
@@ -108,8 +111,8 @@ A task is complete only when all applicable items below are satisfied and report
 
 1. Every created or modified file is named.
 2. Required validation commands were actually run and their results are reported; assumed or skipped checks are explicitly identified.
-3. A commit SHA containing the completed owned-scope work exists.
-4. Push state and pull-request state are reported, including blockers when remote mutation or review is unavailable.
+3. A commit SHA containing the completed owned-scope work exists. Staged but uncommitted work does not satisfy this item.
+4. Push state, pull-request state, and merge state are reported, including exact blockers when remote mutation, review, or merge is unavailable. When merge is authorized and no gate blocks it, the pull request is merged and the merge SHA is reported.
 5. The final report gives one exact executable next command unless no safe actionable work remains.
 
 If any required item is missing, report the task as incomplete at the proven ceiling rather than overstating completion.
@@ -120,6 +123,8 @@ Agents must not:
 
 - acknowledge a mutation request without performing authorized mutation when safe execution is available;
 - stop at a plan when the owned implementation can be executed safely;
+- stop at staging, at a local commit, at a pushed branch, or at an open pull request when authorized, unblocked follow-through to commit, push, and merge is available;
+- bypass required validation, review, or promotion gates to force an integration;
 - substitute a summary, inventory, or status recap for required proof;
 - claim tests, validation, deployment, merge, or completion without actually observing the evidence;
 - expose, print, commit, copy, or solicit secrets, credentials, tokens, private keys, or sensitive authentication material;
