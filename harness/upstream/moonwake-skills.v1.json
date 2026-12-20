@@ -1,0 +1,29 @@
+{
+  "schema": "study-syndicate/upstream-skills/v1",
+  "version": 1,
+  "purpose": "Pin the MoonWake upstream skills that StudySyndicate adapts, and keep every StudySyndicate skill adapter as a thin discovery pointer to the canonical upstream skill text.",
+  "upstream": {
+    "repository": "EndeavorEverlasting/Moonwake",
+    "url": "https://github.com/EndeavorEverlasting/Moonwake",
+    "commit": "30116980a8378580ff67432be05ec3149ed29a2c",
+    "rule": "Canonical skill text stays upstream at the pinned commit. StudySyndicate adapters never copy it, never install it into a user home folder, and never claim its workflow ran."
+  },
+  "skills": [
+    {"id": "twelfth-gear", "skillName": "twelfth-gear", "aliases": ["12th-gear"], "path": "skills/twelfth-gear/SKILL.md", "blobSha": "3309043344e8b874094d121e5cc3d955ff9b9a58"},
+    {"id": "eleventh-gear", "skillName": "eleventh-gear", "aliases": [], "path": "skills/eleventh-gear/SKILL.md", "blobSha": "c03f18178c1b5eb817c298baedf80fec3226b68e"},
+    {"id": "eighth-gear", "skillName": "eighth-gear", "aliases": [], "path": "skills/eighth-gear/SKILL.md", "blobSha": "1a0cf0a99c7b2f500121dac7f2bfc370171ab182"},
+    {"id": "seventh-gear", "skillName": "seventh-gear", "aliases": [], "path": "skills/seventh-gear/SKILL.md", "blobSha": "8c6aefc040b87711a0e3ec25342cf316b5e98339"},
+    {"id": "sixth-gear", "skillName": "sixth-gear", "aliases": [], "path": "skills/sixth-gear/SKILL.md", "blobSha": "683daaae9556a34d0da4d13c91b948ec19ce026e"},
+    {"id": "fifth-gear", "skillName": "fifth-gear", "aliases": [], "path": "skills/fifth-gear/SKILL.md", "blobSha": "48dc579c345c821e99a407812454739d55ff4385"},
+    {"id": "the-closers", "skillName": "the-closers", "aliases": [], "path": "skills/the-closers/SKILL.md", "blobSha": "b93dbdc393aa2cc677be1aef35248d291fd35d9c"},
+    {"id": "the-foundry", "skillName": "the-foundry", "aliases": [], "path": "skills/the-foundry/SKILL.md", "blobSha": "0785f819f9e373bcb3ba11096b44a8f56e75b355"},
+    {"id": "trifecta", "skillName": "trifecta", "aliases": [], "path": "skills/trifecta/SKILL.md", "blobSha": "2c52abc9f49cc433e00462d060f6cf9f4a8d6a53"},
+    {"id": "governance-semantic-disclosure", "skillName": "governance-semantic-disclosure", "aliases": [], "path": "skills/governance-semantic-disclosure/SKILL.md", "blobSha": "aabbd2b1b6c786d9d5c8478ae147bd5163445fd4"},
+    {"id": "create_agents", "skillName": "create-agents", "aliases": ["create_agents"], "path": "skills/create_agents/SKILL.md", "blobSha": "da2a27757aca0d3f30f62cc31772ce466e249ae5"},
+    {"id": "agent_librarian", "skillName": "agent-librarian", "aliases": ["agent_librarian"], "path": "skills/agent_librarian/SKILL.md", "blobSha": "df3ffcc2fd4cb93e641f0c6ad5d2f984e28f6e83"},
+    {"id": "dumb_local_agent_protections", "skillName": "dumb-local-agent-protections", "aliases": ["dumb_local_agent_protections"], "path": "skills/dumb_local_agent_protections/SKILL.md", "blobSha": "38fba9e841079a1d740c02a8db8bd97c7ffd28a6"},
+    {"id": "operant_external_resource_intake", "skillName": "operant-external-resource-intake", "aliases": ["operant_external_resource_intake"], "path": "skills/operant_external_resource_intake/SKILL.md", "blobSha": "31b99b9fef72868068112abee839944a69383426"},
+    {"id": "nyc-hh-weekly-updates", "skillName": "nyc-hh-weekly-updates", "aliases": [], "path": "skills/nyc-hh-weekly-updates/SKILL.md", "blobSha": "6650127067f3363e70755e4d1bfb11b4edd5c1b6"},
+    {"id": "upstream-intelligence", "skillName": "upstream-intelligence", "aliases": [], "path": ".agents/skills/upstream-intelligence/SKILL.md", "blobSha": "081a33b1407e91ed7cfbfff5713ff385dedd3cf9"}
+  ]
+}

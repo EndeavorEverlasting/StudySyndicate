@@ -17,7 +17,13 @@ PACKET = ROOT / "harness" / "problems" / "two-sum.v1.json"
 
 
 def run_problem(*args: str) -> subprocess.CompletedProcess[str]:
-    return subprocess.run([sys.executable, str(PROBLEM_CLI), *args], cwd=ROOT, text=True, capture_output=True)
+    return subprocess.run(
+        [sys.executable, str(PROBLEM_CLI), *args],
+        cwd=ROOT,
+        text=True,
+        encoding="utf-8",
+        capture_output=True,
+    )
 
 
 class GuidedProblemPacketTests(unittest.TestCase):

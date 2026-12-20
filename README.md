@@ -259,6 +259,51 @@ Validate that seed content with:
 python scripts/validate-mental-math-content.py
 ```
 
+## Reward System
+
+Daily gift rewards (for example, GIFs) use correct local-day rules instead of a rolling 24-hour cooldown.
+The sender allowance resets at 00:00 of the next sender local day, so a send at 23:59 never pushes the next
+send to 23:59 the next day. Each recipient claim window runs through the end of the recipient's next local
+day, so companions keep more than 24 hours to accept. Rewards are motivational state only; they never count
+as mastery evidence.
+
+Power-ups cover all 24 local hours in four windows (morning, afternoon, evening, night). Every window pays.
+A qualifying lesson in any window unlocks a deterministic boost for the next window: 1.5x after one window,
+2x after two windows, and 3x after three or more distinct windows that day. There are no random odds, boosts
+do not stack, and unused boosts never expire.
+
+See [`docs/REWARD_SYSTEM.md`](docs/REWARD_SYSTEM.md) and
+[`content/rewards/daily-gift-reward.v1.json`](content/rewards/daily-gift-reward.v1.json).
+
+```bash
+python scripts/reward-system.py validate-contract
+python scripts/reward-system.py status --at 2026-12-20T23:59:00-05:00 --offset -300
+python scripts/reward-system.py power-up-status --at 2026-12-20T08:00:00-05:00 --offset -300
+python scripts/reward-system.py complete-lesson --at 2026-12-20T08:00:00-05:00 --offset -300 --output PATH_TO_STATE.json
+python scripts/validate-reward-system.py
+python tests/test_reward_system.py
+```
+
+## Upstream MoonWake Skill Adapters
+
+StudySyndicate carries thin project skill adapters that look upstream at the MoonWake repository instead of
+copying its skills. The pin lives in
+[`harness/upstream/moonwake-skills.v1.json`](harness/upstream/moonwake-skills.v1.json); adapters live in
+`.agents/skills/<name>/SKILL.md` and `.claude/commands/<name>.md`. The `/twelfth-gear` and `/12th-gear`
+shortcuts resolve to MoonWake's canonical `skills/twelfth-gear/SKILL.md` at the pinned commit.
+
+```bash
+python scripts/upstream-skill.py list
+python scripts/upstream-skill.py show twelfth-gear
+python scripts/upstream-skill.py verify twelfth-gear
+python scripts/upstream-skill.py sync
+python scripts/validate-upstream-skills.py
+python tests/test_upstream_skills.py
+```
+
+Canonical skill text stays in MoonWake. MoonWake-owned helper scripts and receipts exist only in a MoonWake
+checkout; an adapter or invocation is not proof that a workflow ran.
+
 ## UI Principles
 
 - Keep primary actions obvious and close to the current study context.
@@ -298,6 +343,8 @@ Key operational/application paths include:
 - `docs/software/ARRAYS_MASTERY.md` / `content/software/arrays-mastery.v1.json` — arrays authority.
 - `harness/problems/two-sum.v1.json` — canonical premise-first Two Sum packet.
 - `.ai/WORK_QUEUE.md` — deterministic repository coordination frontier.
+- `docs/REWARD_SYSTEM.md` / `content/rewards/daily-gift-reward.v1.json` / `scripts/reward-system.py` — daily gift reward-system authority and engine.
+- `harness/upstream/moonwake-skills.v1.json` / `scripts/upstream-skill.py` — pinned MoonWake upstream skill adapters and resolver.
 
 ## License
 
